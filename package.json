@@ -1,8 +1,8 @@
 {
-  "name": "hermes-selection-to-composer",
+  "name": "hermes-desktop-selection-to-composer",
   "version": "1.0.0",
   "private": true,
-  "description": "Middle-click a highlighted passage in Hermes Desktop: copy it to the clipboard and drop it into the message box you were typing in.",
+  "description": "Hermes Desktop plugin (Hermes Agent for Desktop): middle-click a highlighted passage to copy it to the clipboard and drop it into the message box you were typing in.",
   "license": "MIT",
   "type": "module",
   "scripts": {
