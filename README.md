@@ -1,82 +1,145 @@
-# Hermes Desktop: Selection to Composer
+# Hermes Desktop: Selection to Chat Box
 
-**A desktop plugin for Hermes Agent for Desktop - the Hermes Desktop app.** Highlight
-text in any conversation, press the middle mouse button, and the passage is copied to
-the system clipboard and dropped into the message box you were about to type in.
+**A plugin for Hermes Agent for Desktop (the Hermes Desktop app).** Highlight text in
+any conversation, press the middle mouse button, and the passage is copied to the
+system clipboard and dropped into the chat box you were about to type in.
 
-- App: **Hermes Agent for Desktop** (Hermes Desktop, Windows/macOS/Linux)
-- Kind: desktop-only plugin (`desktop/plugin.js`), no agent half, no Python
+- App: **Hermes Agent for Desktop** (Hermes Desktop, Windows / macOS / Linux)
+- Kind: desktop-only plugin (`desktop/plugin.js`) - no agent half, no Python, no env vars
+- Works in: the main chat, tiled chats, bot rooms, group rooms, and the message-edit box
 
+---
 
-```
-highlight text  ->  middle-click (wheel press)  ->  clipboard + composer
-```
+## Why you want it
 
-## What it does
+A conversation is full of things you will want to ask about again: a code sample the
+agent just wrote, an error message it quoted, a paragraph of explanation, a number it
+worked out. Retyping any of that is slow and error-prone - especially when the passage
+is long, and especially in a second language.
 
-- **Copy, don't destroy your place.** The middle press is taken at `mousedown`
-  and that default is what starts Chromium's autoscroll pan; suppressing it is
-  what keeps the gesture from being spent on stopping a scroll.
-- **Every conversation surface.** Core chats, tiled chats, bot rooms and group
-  rooms all work. A room's composer can be its own `<textarea>` rather than the
-  app's core composer, so the plugin resolves a target in this order:
-  1. the editable under the pointer,
-  2. the editable that had focus last and is still on screen,
-  3. `host.composer.insertText` - the SDK's programmatic-draft path for the core
-     composer (`@`-file and `/` tokens hydrate into chips).
-- **Clipboard first.** The passage goes through the app's own copy path
-  (`writeClipboardText`, IPC-first) before the insert, so even a surface that
-  refuses the text still leaves you a `Ctrl+V`.
-- **Insert modes.** Append on the same line (default) or start a new paragraph.
+Middle-click turns "quote that back to me" into one gesture:
 
-## Deliberately left alone
+- **Ask a follow-up about one specific line.** Highlight it, middle-click, then type
+  "why does this line do X?" - no hand-copying, no half-remembered paraphrase.
+- **Send a snippet straight back.** The code you just reviewed is in the chat box,
+  ready to be changed, explained or tested.
+- **Reuse it outside the app.** The same passage is already on the system clipboard,
+  so it can go into a file, a commit message, a ticket, an email, or another AI window.
+- **Keep your flow.** The text lands at the caret, so it drops into a half-written
+  message instead of replacing it.
 
-- Links and tab strips: there the middle button already means "open in a new
-  tab" / "close this tab".
-- A highlight made *inside* an input box: pasting it back into its own source
-  would just duplicate it.
-- Surfaces with nothing to type into: the press is not taken, so the native
-  middle-click behaviour survives.
-
-## Settings
-
-Everything lives in the command palette (CmdK / Ctrl-K), no settings page:
-
-| Row | Effect |
-| --- | --- |
-| `Middle-click paste: on / off` | Disable the gesture without uninstalling |
-| `Middle-click paste: same line / new paragraph` | Insert mode |
-| `Paste the current selection into the message box` | The gesture, on demand |
+Whether you are writing code, drafting a document, or digging into a long answer, it
+means fewer keystrokes, fewer transcription mistakes, and less time spent retyping
+what is already on screen.
 
 ## Install
 
-From the catalog (once listed):
+### Option A - from the plugin catalog (easiest, no folders)
 
-```bash
-hermes plugins install selection-to-composer
+1. Open Hermes Desktop.
+2. Open **Settings > Plugins** (or the **Market** panel and its **Plugins** tab).
+3. Search for **Selection to Chat Box** (or `selection-to-chat-box`).
+4. Press **Install**. The app downloads the plugin into its own `desktop-plugins`
+   folder and switches it on for you.
+5. If nothing happens straight away, open the command palette (`Ctrl+K`, or `Cmd+K`
+   on macOS), type **Reload desktop plugins** and press Enter.
+
+![Installing from the plugins page](install-1-market.png)
+
+### Option B - copy the folder by hand (works without the catalog)
+
+1. Find your Hermes home folder. It is the folder that contains `hermes-agent` and
+   `desktop-plugins`. On Windows it is usually
+   `%LOCALAPPDATA%\hermes`; if you run Hermes from a USB stick it is the
+   `hermes` folder on that stick. `hermes --version` prints it as
+   **Install directory**.
+2. Inside it, open the **`desktop-plugins`** folder.
+3. Create a new folder inside it named exactly **`selection-to-chat-box`**.
+4. Put this repository's `desktop/plugin.js` into that folder, so you end up with:
+
+   ```
+   <hermes home>/
+     desktop-plugins/
+       selection-to-chat-box/
+         plugin.js          <-- the file from this repo's desktop/ folder
+   ```
+
+   The folder name does not have to match anything, but keeping it identical to the
+   plugin id makes it easy to find later.
+
+   ![The desktop-plugins folder](install-2-folder.png)
+
+5. Back in Hermes Desktop, open the command palette (`Ctrl+K` / `Cmd+K`), type
+   **Reload desktop plugins**, press Enter.
+6. Check it worked: open the palette again and type `middle`. You should see three
+   rows - *Middle-click paste: on / off*, *same line / new paragraph*, and
+   *Paste the current selection into the chat box*.
+
+### Uninstall
+
+Delete the `selection-to-chat-box` folder from `desktop-plugins`, then
+**Reload desktop plugins** from the palette. Nothing else is touched: the plugin
+stores only two booleans, and they go away with the folder.
+
+---
+
+## Use it
+
+```
+highlight text  ->  middle-click (wheel press)  ->  clipboard + chat box
 ```
 
-By hand - copy this repository's `desktop/` folder to
-`<hermes home>/desktop-plugins/selection-to-composer/` as `plugin.js`
-(the folder name must equal the plugin id), then reload desktop plugins from CmdK.
+![Highlighted text, then a middle click](usage-3-middle-click.png)
 
-## Privacy and disclosure
+1. Select some text with the left mouse button, anywhere in a conversation.
+2. Press the **middle mouse button** (press the wheel, do not scroll).
+3. The text is on your clipboard *and* in the chat box - keep typing around it, or
+   press Enter to send it.
 
-- Reads only the current text selection, and only when the middle button is
-  pressed.
-- Writes exactly two things: the system clipboard and the message box you were
-  typing in.
-- **No network calls, no telemetry, no stored content.** The two settings above
-  are the only thing persisted, through the plugin SDK's own storage.
+The text is inserted at the cursor, so it works with a half-written message too.
+
+### The three palette rows
+
+| Palette row | What it does |
+| --- | --- |
+| `Middle-click paste: on / off` | Turn the gesture off without uninstalling |
+| `Middle-click paste: same line / new paragraph` | Insert on the same line, or after a blank line |
+| `Paste the current selection into the chat box` | The same thing, on demand (handy on a trackpad) |
+
+## How it behaves
+
+- **Copy, don't destroy your place.** The middle press is taken at `mousedown`, and
+  that default is what starts Chromium's autoscroll pan; suppressing it is what keeps
+  the gesture from being spent on stopping a scroll.
+- **Every conversation surface.** A room's chat box can be its own `<textarea>` rather
+  than the app's core composer, so the plugin resolves a target in this order:
+  1. the editable under the pointer,
+  2. the chat box of the pane the highlighted text lives in,
+  3. the box that had focus last and is still on screen,
+  4. the app's own composer, through the plugin SDK.
+- **Clipboard first.** The passage goes through the app's own copy path (IPC first)
+  before the insert, so even a surface that refuses the text leaves you a `Ctrl+V`.
+- **Left alone on purpose:** links and tab strips (the middle button already means
+  "open in a new tab" / "close this tab" there), a highlight made *inside* a text box
+  (pasting it back would duplicate it), and any screen with nothing to type into (the
+  press stays native).
+
+## Privacy
+
+- Reads only the current text selection, and only when the middle button is pressed.
+- Writes exactly two things: the system clipboard and the chat box you were typing in.
+- **No network calls, no telemetry, no stored content.** The two settings are the only
+  thing persisted, through the plugin SDK's own storage.
 - No shell commands, no background processes, no credentials.
 
-## Limitations
+## Troubleshooting
 
-- Middle-click is a three-button-mouse gesture; on a trackpad without a middle
-  button there is nothing to bind (use the palette row instead).
-- A `<textarea>` composer receives plain text: rich tokens stay literal there.
-- Windows/Linux only for the autoscroll interaction this suppresses; on macOS the
-  same handler simply never sees an autoscroll pan.
+| Symptom | Fix |
+| --- | --- |
+| Nothing happens on middle-click | Palette -> `Middle-click paste: on / off` should say **on** |
+| No palette rows at all | The plugin is not loaded: check the folder layout above, then **Reload desktop plugins** |
+| Text went to the wrong window | Update to 1.0.1+ (older builds guessed by focus history) |
+| Trackpad, no middle button | Use the palette row `Paste the current selection into the chat box` |
 
 ## Development
 
@@ -85,8 +148,8 @@ node tests/plugin.test.mjs      # offline: stub SDK + fake DOM
 hermes plugins validate .       # manifest + SDK-surface admission checks
 ```
 
-`tests/node_modules/@hermes/plugin-sdk/` is a stub so the plugin's bare SDK
-import resolves without the app; it is checked in on purpose.
+`tests/node_modules/@hermes/plugin-sdk/` is a stub so the plugin's bare SDK import
+resolves without the app; it is checked in on purpose.
 
 ## License
 
