@@ -1,17 +1,19 @@
-name: selection-to-composer
-label: Selection to Composer
-version: 1.0.0
-author: selection-to-composer contributors
+name: selection-to-chat-box
+label: Hermes Desktop - Selection to Chat Box
+version: 1.0.1
+author: selection-to-chat-box contributors
 license: MIT
-homepage: https://github.com/denohk/hermes-selection-to-composer
+homepage: https://github.com/denohk/hermes-desktop-selection-to-chat-box
 description: >
-  Middle-click a highlighted passage anywhere in Hermes Desktop and it lands in
-  the message box you were about to type in, plus the system clipboard for
-  reuse elsewhere. Works in every conversation surface - core chats, tiled
-  chats, bot rooms and group rooms - through the plugin SDK composer and a
-  plain DOM insert for editors that own their own field. Desktop-only
-  (desktop/plugin.js); no agent tools, hooks or env vars.
+  Hermes Desktop plugin (Hermes Agent for Desktop): reuse what is already in the
+  conversation instead of retyping it. Highlight any passage - code, an error
+  message, an answer - press the middle mouse button, and it lands in the chat box
+  you were typing in, ready to ask about or send, and on the system clipboard for
+  use anywhere else. Works in every conversation surface: the main chat, tiled
+  chats, bot rooms, group rooms and the message-edit box. Desktop-only
+  (desktop/plugin.js inside the plugin SDK surface); no agent tools, hooks,
+  middleware or env vars.
 requires_hermes: ">=1.0.3"
-tags: [desktop, composer, clipboard, selection]
+tags: [hermes-desktop, hermes-agent-desktop, desktop, chat-box, clipboard, middle-click]
 provides_tools: []
 provides_hooks: []
