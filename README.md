@@ -1,8 +1,12 @@
-# Selection to Composer
+# Hermes Desktop: Selection to Composer
 
-Middle-click a highlighted passage anywhere in Hermes Desktop and it lands in the
-message box you were about to type in - and on the system clipboard for reuse
-somewhere else.
+**A desktop plugin for Hermes Agent for Desktop - the Hermes Desktop app.** Highlight
+text in any conversation, press the middle mouse button, and the passage is copied to
+the system clipboard and dropped into the message box you were about to type in.
+
+- App: **Hermes Agent for Desktop** (Hermes Desktop, Windows/macOS/Linux)
+- Kind: desktop-only plugin (`desktop/plugin.js`), no agent half, no Python
+
 
 ```
 highlight text  ->  middle-click (wheel press)  ->  clipboard + composer
