@@ -340,7 +340,7 @@ export default {
   id: ID,
   name: 'Selection to Chat Box (Hermes Desktop)',
   description:
-    'Hermes Desktop plugin: reuse what is already in the conversation. Highlight a passage, press the middle mouse button, and it lands in the chat box you were typing in (and on the clipboard), in every conversation.',
+    'Hermes Desktop plugin: reuse what is already in the conversation. Highlight a passage, press the middle mouse button, and it lands in the chat box you were typing in (and on the clipboard) - one gesture instead of drag, Ctrl+C, click, Ctrl+V, so the conversation keeps its rhythm.',
   defaultEnabled: true,
   register(ctx) {
     readSettings(ctx)
