@@ -16,8 +16,8 @@ system clipboard and dropped into the chat box you were about to type in.
 
 1. **Select** the passage you want to reuse - drag over it, or double-click a word.
 2. **Press the middle mouse button** (the wheel) once, anywhere over the selection.
-3. **It lands in the message box** you were typing in, at the caret - and the same
-   passage is on the system clipboard, ready for any other app.
+3. **It lands in the chat box** - the box that says *Ask Hermes anything* - at the
+   caret, and the same passage is on the system clipboard, ready for any other app.
 
 Nothing to learn: no shortcut to remember, no menu to open, no text to re-type.
 
