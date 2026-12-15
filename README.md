@@ -10,6 +10,22 @@ system clipboard and dropped into the chat box you were about to type in.
 
 ---
 
+## How to use it
+
+![Three steps: select text, press the middle mouse button, the passage lands in the chat box](how-to-use.gif)
+
+1. **Select** the passage you want to reuse - drag over it, or double-click a word.
+2. **Press the middle mouse button** (the wheel) once, anywhere over the selection.
+3. **It lands in the message box** you were typing in, at the caret - and the same
+   passage is on the system clipboard, ready for any other app.
+
+Nothing to learn: no shortcut to remember, no menu to open, no text to re-type.
+
+The point is **rhythm**. Following up on something you can already see on screen should
+not cost a trip through a copy-paste detour - a drag, a Ctrl+C, a click, a Ctrl+V. One
+gesture, and the conversation keeps moving. It works in the main chat, a tiled chat, a
+bot room, a group room and the message-edit box.
+
 ## Why you want it
 
 A conversation is full of things you will want to ask about again: a code sample the
@@ -83,22 +99,7 @@ stores only two booleans, and they go away with the folder.
 
 ---
 
-## Use it
-
-```
-highlight text  ->  middle-click (wheel press)  ->  clipboard + chat box
-```
-
-![Highlighted text, then a middle click](usage-3-middle-click.png)
-
-1. Select some text with the left mouse button, anywhere in a conversation.
-2. Press the **middle mouse button** (press the wheel, do not scroll).
-3. The text is on your clipboard *and* in the chat box - keep typing around it, or
-   press Enter to send it.
-
-The text is inserted at the cursor, so it works with a half-written message too.
-
-### The three palette rows
+### Palette rows (optional)
 
 | Palette row | What it does |
 | --- | --- |
