@@ -1,5 +1,5 @@
 /**
- * selection-to-composer - highlight text anywhere in Hermes Desktop, press the
+ * selection-to-chat-box - highlight text anywhere in Hermes Desktop, press the
  * middle (wheel) button, and the highlighted text is copied to the clipboard
  * AND dropped into the message box you were about to type in.
  *
