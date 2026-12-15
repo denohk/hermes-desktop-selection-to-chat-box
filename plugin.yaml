@@ -9,7 +9,8 @@ description: >
   conversation instead of retyping it. Highlight any passage - code, an error
   message, an answer - press the middle mouse button, and it lands in the chat box
   you were typing in, ready to ask about or send, and on the system clipboard for
-  use anywhere else. Works in every conversation surface: the main chat, tiled
+  use anywhere else. One gesture instead of drag, Ctrl+C, click, Ctrl+V - so a
+  follow-up question never breaks the flow of the conversation. Works in every conversation surface: the main chat, tiled
   chats, bot rooms, group rooms and the message-edit box. Desktop-only
   (desktop/plugin.js inside the plugin SDK surface); no agent tools, hooks,
   middleware or env vars.
