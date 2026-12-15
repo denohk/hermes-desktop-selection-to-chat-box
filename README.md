@@ -26,6 +26,21 @@ not cost a trip through a copy-paste detour - a drag, a Ctrl+C, a click, a Ctrl+
 gesture, and the conversation keeps moving. It works in the main chat, a tiled chat, a
 bot room, a group room and the message-edit box.
 
+### Demo in your language
+
+The animation is bilingual: English headline (left) and a local-language subtitle
+under it. Same walkthrough with other subtitles:
+
+| Language | File |
+| --- | --- |
+| English | [how-to-use.en.gif](how-to-use.en.gif) |
+| Chinese (Traditional) | [how-to-use.gif](how-to-use.gif) |
+| Chinese (Simplified) | [how-to-use.zh-Hans.gif](how-to-use.zh-Hans.gif) |
+| Japanese | [how-to-use.ja.gif](how-to-use.ja.gif) |
+| Spanish | [how-to-use.es.gif](how-to-use.es.gif) |
+| French | [how-to-use.fr.gif](how-to-use.fr.gif) |
+| German | [how-to-use.de.gif](how-to-use.de.gif) |
+
 ## Why you want it
 
 A conversation is full of things you will want to ask about again: a code sample the
